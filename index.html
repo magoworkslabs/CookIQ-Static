@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CookIQ — Cook Smart · Fresh | Download Android App</title>
+  <meta name="description" content="CookIQ is your smart family kitchen companion with 12+ Indian recipes, live AI ingredient camera scanner, shared pantry alerts, GPS market rates, and a 24-month meal calendar." />
+  <link rel="icon" type="image/png" href="assets/chef_hat_white.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient blobs -->
+  <div class="ambient ambient-orange" aria-hidden="true"></div>
+  <div class="ambient ambient-green" aria-hidden="true"></div>
+
+  <!-- Sticky Glass Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="CookIQ Home">
+        <span class="brand-badge">
+          <img src="assets/chef_hat_white.png" alt="CookIQ Logo" />
+        </span>
+        <span class="brand-text">
+          <strong>COOKIQ</strong>
+          <small>COOK SMART · FRESH</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#interactive-3d">3D Studio</a>
+        <a href="#recipes">Recipes</a>
+        <a href="#download">Download</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark and light theme" title="Toggle theme">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="pill-badge">
+            <span class="live-dot"></span>
+            v1.0.0 · 100% Free for Families
+          </div>
+          <h1>
+            Your Smart <span class="accent">Family Kitchen</span> in One Calm App.
+          </h1>
+          <p class="hero-sub">
+            Scan vegetables with live Gemini AI, track shared household pantry stock, check local INR market rates, plan 24 months of meals &amp; festivals, and cook 12+ authentic Indian dishes step by step.
+          </p>
+
+          <div class="hero-cta">
+            <a href="downloads/CookIQ-latest.apk" download="CookIQ-latest.apk" class="btn btn-primary btn-lg">
+              <span>⬇</span> Download CookIQ App
+            </a>
+            <a href="#interactive-3d" class="btn btn-outline btn-lg">
+              Explore 3D Hat →
+            </a>
+          </div>
+          <p class="android-note">Available for Android devices only (Android 8.0+)</p>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>12+</strong>
+              <span>Indian Recipes</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <strong>62</strong>
+              <span>Live INR Rates</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <strong>24 mo</strong>
+              <span>Meal Calendar</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <strong>₹0</strong>
+              <span>Forever Free</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE 3D TILTING PHONE -->
+        <div class="hero-visual reveal">
+          <div class="phone-stage" id="phoneStage">
+            <div class="float-chip chip-top-left">
+              <span class="chip-dot coral"></span>
+              Low Stock: Tomato · 0.5 kg
+            </div>
+            <div class="float-chip chip-top-right">
+              <span class="chip-dot green"></span>
+              AI Scan: 4 Items Ready
+            </div>
+            <div class="float-chip chip-bottom-left">
+              <span class="chip-dot amber"></span>
+              Pongal · Plan Feast
+            </div>
+
+            <div class="phone-frame" id="phoneFrame">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="mock-header">
+                  <div>
+                    <div class="mock-brand">COOKIQ</div>
+                    <div class="mock-tag">COOK SMART · FRESH</div>
+                  </div>
+                  <div class="mock-icons">
+                    <span>♡</span>
+                    <span>🔔</span>
+                    <span class="mock-avatar">P</span>
+                  </div>
+                </div>
+
+                <div class="mock-hero-card">
+                  <div class="mock-eyebrow">MEAL CALENDAR</div>
+                  <div class="mock-title">PLAN YOUR<br />WEEK AHEAD</div>
+                  <div class="mock-btn">Open Calendar →</div>
+                  <img src="assets/hero_bowl.jpg" alt="Indian meal bowl" class="mock-bowl" />
+                </div>
+
+                <div class="mock-cats">
+                  <span class="active">Meals</span>
+                  <span>Pantry</span>
+                  <span>Rates</span>
+                  <span>Festivals</span>
+                </div>
+
+                <div class="mock-section-head">
+                  <strong>Today's Menu</strong>
+                  <span>View All →</span>
+                </div>
+
+                <div class="mock-dish">
+                  <img src="assets/dish_dosa.jpg" alt="Masala Dosa" />
+                  <div>
+                    <strong>Masala Dosa</strong>
+                    <small>Breakfast · 35 min</small>
+                  </div>
+                  <span class="mock-check">✓</span>
+                </div>
+
+                <div class="mock-dish">
+                  <img src="assets/dish_sambar.jpg" alt="Sambar Rice" />
+                  <div>
+                    <strong>Sambar Rice</strong>
+                    <small>Lunch · 45 min</small>
+                  </div>
+                  <span class="mock-plus">+</span>
+                </div>
+
+                <div class="mock-nav">
+                  <span class="active">Home</span>
+                  <span>Recipes</span>
+                  <span class="pantry-tab">Pantry <i>1</i></span>
+                  <span>Rates</span>
+                  <span>Calendar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="stage-hint">Move cursor or drag over phone to tilt in 3D</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 3D WEBGL CHEF HAT SHOWCASE -->
+    <section class="section showcase-3d" id="interactive-3d">
+      <div class="container showcase-grid">
+        <div class="canvas-card reveal">
+          <canvas id="chefHatCanvas" aria-label="Interactive 3D CookIQ Chef Hat"></canvas>
+          <div class="canvas-hud">
+            <span class="live-dot"></span> Interactive 3D · Drag to rotate 360°
+          </div>
+        </div>
+
+        <div class="showcase-copy reveal">
+          <div class="eyebrow">CRAFTED FOR EVERYDAY COOKING</div>
+          <h2>Warm, Minimal &amp; Built for Shared Kitchens</h2>
+          <p>
+            Every screen inside CookIQ blends warm cream surfaces, signature spicy orange accents, and forest green highlights across seamless Light &amp; Dark themes. Invite your family members by email and everyone stays synced on the exact same Pantry, Meal Calendar, and Favorites in real time.
+          </p>
+          <ul class="check-list">
+            <li><span>✓</span> Live in-app camera AI scanner (no external camera app)</li>
+            <li><span>✓</span> Strict GPS-verified INR market prices for your exact city</li>
+            <li><span>✓</span> Closed-app Firebase push alerts for low stock &amp; price drops</li>
+            <li><span>✓</span> Neon PostgreSQL cloud sync across invited household members</li>
+          </ul>
+          <a href="#download" class="btn btn-primary">Get CookIQ for Android</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES GRID -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">EVERYTHING YOU NEED</div>
+          <h2>Designed Around Your Daily Kitchen Flow</h2>
+          <p>Six connected modules powered by live Neon PostgreSQL and Gemini Flash-Lite AI.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-media">
+              <img src="assets/dish_dosa.jpg" alt="12+ Indian Recipes" loading="lazy" />
+              <span class="feature-tag">RECIPES</span>
+            </div>
+            <div class="feature-content">
+              <h3>12+ Indian Recipes</h3>
+              <p>Step-by-step instructions, live serving scaler, checkable ingredients, favorites, and instant YouTube cooking tutorials.</p>
+            </div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-media">
+              <img src="assets/dish_palak_paneer.jpg" alt="Live AI Camera Scan" loading="lazy" />
+              <span class="feature-tag green">GEMINI AI</span>
+            </div>
+            <div class="feature-content">
+              <h3>Live AI Camera Scan</h3>
+              <p>Point your in-app camera at vegetables, fruits, or grocery packs — Gemini AI detects items and estimates kg, g, L, ml, or count.</p>
+            </div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-media">
+              <img src="assets/dish_dal_tadka.jpg" alt="Shared Smart Pantry" loading="lazy" />
+              <span class="feature-tag coral">PANTRY</span>
+            </div>
+            <div class="feature-content">
+              <h3>Shared Smart Pantry</h3>
+              <p>Search 62 everyday Indian ingredients, adjust stock in one tap, and get blinking low-stock alerts before you run out.</p>
+            </div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-media">
+              <img src="assets/dish_aloo_gobi.jpg" alt="Live Market Rates" loading="lazy" />
+              <span class="feature-tag amber">INR RATES</span>
+            </div>
+            <div class="feature-content">
+              <h3>Live Market Rates</h3>
+              <p>GPS-gated current retail INR prices for your city with min–max range and trend indicators across all 62 ingredients.</p>
+            </div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-media">
+              <img src="assets/dish_pongal.jpg" alt="24-Month Meal Calendar" loading="lazy" />
+              <span class="feature-tag green">CALENDAR</span>
+            </div>
+            <div class="feature-content">
+              <h3>24-Month Meal Calendar</h3>
+              <p>Smooth stacked-card calendar covering today to +24 months with Indian festivals and multi-dish assignment across Breakfast, Lunch, Dinner &amp; Feast.</p>
+            </div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-media">
+              <img src="assets/dish_gulab_jamun.jpg" alt="Household Invites & Push" loading="lazy" />
+              <span class="feature-tag">SHARED</span>
+            </div>
+            <div class="feature-content">
+              <h3>Household Invites &amp; Push</h3>
+              <p>Invite family members by email to share one live kitchen and receive real closed-app FCM push alerts for low stock, meals &amp; price drops.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL RECIPES GALLERY -->
+    <section class="section recipes-section" id="recipes">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">REAL APP PHOTOGRAPHY</div>
+          <h2>Explore Authentic Indian Dishes</h2>
+          <p>Filter dishes straight from the CookIQ recipe library.</p>
+        </div>
+
+        <div class="filter-row reveal" id="recipeFilters">
+          <button class="filter-chip active" data-filter="all" type="button">All (12)</button>
+          <button class="filter-chip" data-filter="breakfast" type="button">Breakfast</button>
+          <button class="filter-chip" data-filter="lunch" type="button">Lunch</button>
+          <button class="filter-chip" data-filter="dinner" type="button">Dinner</button>
+          <button class="filter-chip" data-filter="feast" type="button">Feast &amp; Dessert</button>
+        </div>
+
+        <div class="recipes-grid" id="recipesGrid">
+          <article class="recipe-card reveal" data-cat="breakfast">
+            <img src="assets/dish_dosa.jpg" alt="Masala Dosa" loading="lazy" />
+            <div class="recipe-body">
+              <span class="recipe-pill">Breakfast</span>
+              <h3>Masala Dosa</h3>
+              <p>South Indian · 35 min</p>
+            </div>
+          </article>
+
+          <article class="recipe-card reveal" data-cat="lunch">
+            <img src="assets/dish_sambar.jpg" alt="Sambar Rice" loading="lazy" />
+            <div class="recipe-body">
+              <span class="recipe-pill">Lunch</span>
+              <h3>Sambar Rice</h3>
+              <p>South Indian · 45 min</p>
+            </div>
+          </article>
+
+          <article class="recipe-card reveal" data-cat="dinner">
+            <img src="assets/dish_paneer.jpg" alt="Paneer Butter Masala" loading="lazy" />
+            <div class="recipe-body">
+              <span class="recipe-pill">Dinner</span>
+              <h3>Paneer Butter Masala</h3>
+              <p>North Indian · 40 min</p>
+            </div>
+          </article>
+
+          <article class="recipe-card reveal" data-cat="feast">
+            <img src="assets/hero_bowl.jpg" alt="Hyderabadi Veg Biryani" loading="lazy" />
+            <div class="recipe-body">
+              <span class="recipe-pill">Feast</span>
+              <h3>Hyderabadi Veg Biryani</h3>
+              <p>Hyderabadi · 60 min</p>
+            </div>
+          </article>
+
+          <article class="recipe-card reveal" data-cat="breakfast">
+            <img src="assets/dish_idli.jpg" alt="Soft Idli & Chutney" loading="lazy" />
+            <div class="recipe-body">
+              <span class="recipe-pill">Breakfast</span>
+              <h3>Soft Idli</h3>
+              <p>South Indian · 25 min</p>
+            </div>
+          </article>
+
+          <article class="recipe-card reveal" data-cat="lunch">
+            <img src="assets/dish_chole.jpg" alt="Chole Masala" loading="lazy" />
+            <div class="recipe-body">
+              <span class="recipe-pill">Lunch</span>
+              <h3>Chole Masala</h3>
+              <p>Punjabi · 45 min</p>
+            </div>
+          </article>
+
+          <article class="recipe-card reveal" data-cat="dinner">
+            <img src="assets/dish_palak_paneer.jpg" alt="Palak Paneer" loading="lazy" />
+            <div class="recipe-body">
+              <span class="recipe-pill">Dinner</span>
+              <h3>Palak Paneer</h3>
+              <p>North Indian · 35 min</p>
+            </div>
+          </article>
+
+          <article class="recipe-card reveal" data-cat="feast">
+            <img src="assets/dish_pongal.jpg" alt="Sweet Pongal" loading="lazy" />
+            <div class="recipe-body">
+              <span class="recipe-pill">Feast</span>
+              <h3>Ven / Sweet Pongal</h3>
+              <p>Tamil Festive · 35 min</p>
+            </div>
+          </article>
+
+          <article class="recipe-card reveal" data-cat="breakfast">
+            <img src="assets/dish_upma.jpg" alt="Rava Upma" loading="lazy" />
+            <div class="recipe-body">
+              <span class="recipe-pill">Breakfast</span>
+              <h3>Rava Upma</h3>
+              <p>South Indian · 20 min</p>
+            </div>
+          </article>
+
+          <article class="recipe-card reveal" data-cat="lunch">
+            <img src="assets/dish_dal_tadka.jpg" alt="Dal Tadka" loading="lazy" />
+            <div class="recipe-body">
+              <span class="recipe-pill">Lunch</span>
+              <h3>Dal Tadka</h3>
+              <p>North Indian · 30 min</p>
+            </div>
+          </article>
+
+          <article class="recipe-card reveal" data-cat="dinner">
+            <img src="assets/dish_aloo_gobi.jpg" alt="Aloo Gobi" loading="lazy" />
+            <div class="recipe-body">
+              <span class="recipe-pill">Dinner</span>
+              <h3>Aloo Gobi</h3>
+              <p>North Indian · 35 min</p>
+            </div>
+          </article>
+
+          <article class="recipe-card reveal" data-cat="feast">
+            <img src="assets/dish_gulab_jamun.jpg" alt="Gulab Jamun" loading="lazy" />
+            <div class="recipe-body">
+              <span class="recipe-pill">Dessert</span>
+              <h3>Gulab Jamun</h3>
+              <p>Classic Indian · 40 min</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD SECTION -->
+    <section class="section download-section" id="download">
+      <div class="container">
+        <div class="download-card reveal">
+          <div class="download-left">
+            <div class="dl-logo-wrap">
+              <img src="assets/chef_hat_white.png" alt="CookIQ Chef Hat" />
+            </div>
+            <div class="eyebrow light">READY FOR ANDROID</div>
+            <h2>Download CookIQ v1.0.0</h2>
+            <p>Install the latest APK directly on your Android phone. Sign in with Email OTP or Google — no sign-up form, no credit card, ever.</p>
+
+            <div class="dl-meta">
+              <span>Android Only</span>
+              <span>Android 8.0+</span>
+              <span>v1.0.0</span>
+              <span>com.cookiq.cookiq</span>
+            </div>
+
+            <a href="downloads/CookIQ-latest.apk" download="CookIQ-latest.apk" class="btn btn-white btn-lg dl-btn">
+              ⬇ Download CookIQ App
+            </a>
+            <p class="dl-android-note">Compatible with Android phones only · iOS coming later</p>
+          </div>
+
+          <div class="download-steps">
+            <h3>Quick 3-Step Install</h3>
+            <div class="step">
+              <strong>1</strong>
+              <div>
+                <h4>Download the APK</h4>
+                <p>Tap the download button above to save <code>CookIQ-latest.apk</code>.</p>
+              </div>
+            </div>
+            <div class="step">
+              <strong>2</strong>
+              <div>
+                <h4>Allow Unknown Apps</h4>
+                <p>Open the file and allow your browser to install apps once.</p>
+              </div>
+            </div>
+            <div class="step">
+              <strong>3</strong>
+              <div>
+                <h4>Sign In &amp; Cook Smart</h4>
+                <p>Sign in with Email OTP or Google and join or invite your household.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="brand-badge sm">
+          <img src="assets/chef_hat_white.png" alt="CookIQ" />
+        </span>
+        <span class="brand-text">
+          <strong>COOKIQ</strong>
+          <small>COOK SMART · FRESH</small>
+        </span>
+      </div>
+      <p>© 2026 CookIQ · 100% Free-Tier Family Kitchen Companion</p>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#recipes">Recipes</a>
+        <a href="#download">Download</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Three.js CDN for the interactive 3D Chef Hat showcase -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

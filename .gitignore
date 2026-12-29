@@ -1,0 +1,4 @@
+# Large APKs are served via GitHub Releases (GitHub limits repo files to 100 MB)
+downloads/*.apk
+.DS_Store
+Thumbs.db
