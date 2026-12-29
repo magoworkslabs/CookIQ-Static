@@ -18,30 +18,79 @@ themeToggle?.addEventListener("click", () => {
   localStorage.setItem("cookiq_site_theme", next);
 });
 
-// 2. Interactive 3D Phone Tilt (mouse & touch)
+// 2. Interactive 360° 3D Smartphone (drag to spin front, sides & back + Flip button)
 const phoneStage = document.getElementById("phoneStage");
-const phoneFrame = document.getElementById("phoneFrame");
-if (phoneStage && phoneFrame) {
-  const applyTilt = (clientX, clientY) => {
-    const rect = phoneStage.getBoundingClientRect();
-    const x = (clientX - rect.left) / rect.width - 0.5;
-    const y = (clientY - rect.top) / rect.height - 0.5;
-    phoneFrame.style.transform = `rotateY(${x * 26}deg) rotateX(${-y * 20}deg) scale(1.02)`;
+const phone3d = document.getElementById("phone3d");
+const flipPhoneBtn = document.getElementById("flipPhoneBtn");
+if (phoneStage && phone3d) {
+  let rotY = -12;
+  let rotX = 5;
+  let targetY = -12;
+  let targetX = 5;
+  let velY = 0;
+  let dragging = false;
+  let lastX = 0;
+  let lastY = 0;
+
+  const start = (x, y) => {
+    dragging = true;
+    lastX = x;
+    lastY = y;
+    velY = 0;
   };
-  const resetTilt = () => {
-    phoneFrame.style.transform = "rotateY(-6deg) rotateX(4deg)";
+  const move = (x, y) => {
+    if (!dragging) return;
+    const dx = x - lastX;
+    const dy = y - lastY;
+    targetY += dx * 0.65;
+    velY = dx * 0.35;
+    targetX = Math.max(-35, Math.min(35, targetX - dy * 0.35));
+    lastX = x;
+    lastY = y;
   };
-  resetTilt();
-  phoneStage.addEventListener("mousemove", (e) => applyTilt(e.clientX, e.clientY));
-  phoneStage.addEventListener("mouseleave", resetTilt);
+  const end = () => {
+    dragging = false;
+  };
+
+  phoneStage.addEventListener("mousedown", (e) => {
+    e.preventDefault();
+    start(e.clientX, e.clientY);
+  });
+  window.addEventListener("mousemove", (e) => move(e.clientX, e.clientY));
+  window.addEventListener("mouseup", end);
+
   phoneStage.addEventListener(
-    "touchmove",
+    "touchstart",
     (e) => {
-      if (e.touches[0]) applyTilt(e.touches[0].clientX, e.touches[0].clientY);
+      if (e.touches[0]) start(e.touches[0].clientX, e.touches[0].clientY);
     },
     { passive: true }
   );
-  phoneStage.addEventListener("touchend", resetTilt);
+  phoneStage.addEventListener(
+    "touchmove",
+    (e) => {
+      if (e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY);
+    },
+    { passive: true }
+  );
+  phoneStage.addEventListener("touchend", end);
+
+  flipPhoneBtn?.addEventListener("click", () => {
+    targetY += 180;
+    velY = 0;
+  });
+
+  function animatePhone() {
+    if (!dragging) {
+      targetY += velY;
+      velY *= 0.92;
+    }
+    rotY += (targetY - rotY) * 0.12;
+    rotX += (targetX - rotX) * 0.12;
+    phone3d.style.transform = `rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
+    requestAnimationFrame(animatePhone);
+  }
+  animatePhone();
 }
 
 // 3. Recipe Category Filters

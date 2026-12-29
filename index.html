@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CookIQ</title>
+  <title>CookIQ — Cook Smart · Fresh | Download Android App</title>
   <meta name="description" content="CookIQ is your smart family kitchen companion with 12+ Indian recipes, live AI ingredient camera scanner, shared pantry alerts, GPS market rates, and a 24-month meal calendar." />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/favicon.png" />
@@ -100,85 +100,132 @@
           </div>
         </div>
 
-        <!-- INTERACTIVE 3D TILTING PHONE -->
+        <!-- INTERACTIVE 360° 3D SMARTPHONE -->
         <div class="hero-visual reveal">
           <div class="phone-stage" id="phoneStage">
-            <div class="float-chip chip-top-left">
-              <span class="chip-dot coral"></span>
-              Low Stock: Tomato · 0.5 kg
-            </div>
-            <div class="float-chip chip-top-right">
-              <span class="chip-dot green"></span>
-              AI Scan: 4 Items Ready
-            </div>
-            <div class="float-chip chip-bottom-left">
-              <span class="chip-dot amber"></span>
-              Pongal · Plan Feast
-            </div>
-
-            <div class="phone-frame" id="phoneFrame">
-              <div class="phone-notch"></div>
-              <div class="phone-screen">
-                <div class="mock-header">
-                  <div>
-                    <div class="mock-brand">COOKIQ</div>
-                    <div class="mock-tag">COOK SMART · FRESH</div>
+            <div class="phone-3d" id="phone3d">
+              <!-- FRONT FACE: Exact CookIQ App UI -->
+              <div class="phone-face phone-front">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                  <!-- Top Header -->
+                  <div class="mock-header">
+                    <div>
+                      <div class="mock-brand">COOKIQ</div>
+                      <div class="mock-tag">COOK SMART · FRESH</div>
+                    </div>
+                    <div class="mock-icons">
+                      <span class="mock-circle-icon">♡</span>
+                      <span class="mock-circle-icon has-dot">
+                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                      </span>
+                      <span class="mock-avatar">P</span>
+                    </div>
                   </div>
-                  <div class="mock-icons">
-                    <span>♡</span>
-                    <span>🔔</span>
-                    <span class="mock-avatar">P</span>
+
+                  <!-- Location / Greeting Line -->
+                  <div class="mock-greeting">
+                    <span class="mock-loc-label">📍 Market rates for</span>
+                    <div class="mock-loc-name">Hi Prasath · Your Home Kitchen ⌄</div>
+                  </div>
+
+                  <!-- Carousel Card -->
+                  <div class="mock-hero-card">
+                    <div class="mock-hero-left">
+                      <div class="mock-eyebrow">MEAL CALENDAR</div>
+                      <div class="mock-title">PLAN YOUR<br />WEEK AHEAD</div>
+                      <div class="mock-desc">Assign Breakfast, Lunch, Dinner &amp; Feast dishes.</div>
+                      <div class="mock-btn">Open Calendar →</div>
+                    </div>
+                    <div class="mock-bowl-ring">
+                      <img src="assets/hero_bowl.jpg" alt="Indian meal bowl" class="mock-bowl" />
+                    </div>
+                  </div>
+
+                  <!-- 5 Carousel Dots -->
+                  <div class="mock-dots">
+                    <span class="active"></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+
+                  <!-- Square Category Cards -->
+                  <div class="mock-cats">
+                    <div class="mock-cat active">
+                      <span class="mock-cat-ico">★</span>
+                      <small>Meals</small>
+                    </div>
+                    <div class="mock-cat">
+                      <span class="mock-cat-ico">☀</span>
+                      <small>Breakfast</small>
+                    </div>
+                    <div class="mock-cat">
+                      <span class="mock-cat-ico">▤</span>
+                      <small>Pantry</small>
+                    </div>
+                    <div class="mock-cat">
+                      <span class="mock-cat-ico">◐</span>
+                      <small>Veggies</small>
+                    </div>
+                  </div>
+
+                  <!-- Today's Menu Section -->
+                  <div class="mock-section-head">
+                    <strong>Today's Menu</strong>
+                    <span>View All →</span>
+                  </div>
+
+                  <div class="mock-menu-empty">
+                    <strong>No dishes planned for today</strong>
+                    <small>Add breakfast, lunch or dinner in Calendar.</small>
+                    <div class="mock-plan-btn">📅 Tap to Plan</div>
+                  </div>
+
+                  <!-- Exact 5-Tab Bottom Navigation -->
+                  <div class="mock-nav">
+                    <span class="active">⌂<small>Home</small></span>
+                    <span>☰<small>Recipes</small></span>
+                    <span class="pantry-tab">▤<i>1</i><small>Pantry</small></span>
+                    <span>↗<small>Rates</small></span>
+                    <span>▦<small>Calendar</small></span>
                   </div>
                 </div>
+              </div>
 
-                <div class="mock-hero-card">
-                  <div class="mock-eyebrow">MEAL CALENDAR</div>
-                  <div class="mock-title">PLAN YOUR<br />WEEK AHEAD</div>
-                  <div class="mock-btn">Open Calendar →</div>
-                  <img src="assets/hero_bowl.jpg" alt="Indian meal bowl" class="mock-bowl" />
+              <!-- 3D Metallic Side Edges -->
+              <div class="phone-edge phone-edge-right">
+                <span class="hw-btn power"></span>
+              </div>
+              <div class="phone-edge phone-edge-left">
+                <span class="hw-btn vol-up"></span>
+                <span class="hw-btn vol-down"></span>
+              </div>
+
+              <!-- BACK FACE: Premium Titanium Back + Camera Island + CookIQ Crest -->
+              <div class="phone-face phone-back">
+                <div class="camera-island">
+                  <div class="cam-lens l1"><span></span></div>
+                  <div class="cam-lens l2"><span></span></div>
+                  <div class="cam-lens l3"><span></span></div>
+                  <div class="cam-flash"></div>
+                  <div class="cam-sensor"></div>
                 </div>
-
-                <div class="mock-cats">
-                  <span class="active">Meals</span>
-                  <span>Pantry</span>
-                  <span>Rates</span>
-                  <span>Festivals</span>
-                </div>
-
-                <div class="mock-section-head">
-                  <strong>Today's Menu</strong>
-                  <span>View All →</span>
-                </div>
-
-                <div class="mock-dish">
-                  <img src="assets/dish_dosa.jpg" alt="Masala Dosa" />
-                  <div>
-                    <strong>Masala Dosa</strong>
-                    <small>Breakfast · 35 min</small>
+                <div class="back-brand">
+                  <div class="back-logo-badge">
+                    <img src="assets/chef_hat_white.png" alt="CookIQ" />
                   </div>
-                  <span class="mock-check">✓</span>
-                </div>
-
-                <div class="mock-dish">
-                  <img src="assets/dish_sambar.jpg" alt="Sambar Rice" />
-                  <div>
-                    <strong>Sambar Rice</strong>
-                    <small>Lunch · 45 min</small>
-                  </div>
-                  <span class="mock-plus">+</span>
-                </div>
-
-                <div class="mock-nav">
-                  <span class="active">Home</span>
-                  <span>Recipes</span>
-                  <span class="pantry-tab">Pantry <i>1</i></span>
-                  <span>Rates</span>
-                  <span>Calendar</span>
+                  <strong>COOKIQ</strong>
+                  <small>SMART KITCHEN</small>
                 </div>
               </div>
             </div>
           </div>
-          <p class="stage-hint">Move cursor or drag over phone to tilt in 3D</p>
+          <div class="stage-controls">
+            <span class="stage-hint">Drag to spin 360°</span>
+            <button type="button" id="flipPhoneBtn" class="flip-btn">↻ Flip Phone</button>
+          </div>
         </div>
       </div>
     </section>
