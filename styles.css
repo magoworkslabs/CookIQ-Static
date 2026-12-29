@@ -367,7 +367,7 @@ html[data-theme="dark"] .theme-icon-moon { display: none; }
   position: relative;
   width: 100%;
   max-width: 390px;
-  height: 600px;
+  height: 534px;
   display: grid;
   place-items: center;
   perspective: 1400px;
@@ -380,8 +380,8 @@ html[data-theme="dark"] .theme-icon-moon { display: none; }
 
 .phone-3d {
   position: relative;
-  width: 286px;
-  height: 572px;
+  width: 276px;
+  height: 508px;
   transform-style: preserve-3d;
   will-change: transform;
 }
@@ -506,14 +506,14 @@ html[data-theme="dark"] .theme-icon-moon { display: none; }
 .mock-hero-card {
   position: relative;
   border-radius: 18px;
-  padding: 12px 10px;
+  padding: 10px 9px;
   background: linear-gradient(135deg, var(--hero-start), var(--hero-end));
-  margin-bottom: 7px;
+  margin-bottom: 6px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  min-height: 118px;
+  gap: 6px;
+  min-height: 104px;
 }
 .mock-hero-left {
   max-width: 138px;
@@ -583,13 +583,13 @@ html[data-theme="dark"] .theme-icon-moon { display: none; }
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 5px;
-  margin-bottom: 12px;
+  margin-bottom: 9px;
 }
 .mock-cat {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 8px 2px;
+  padding: 6px 2px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -627,12 +627,12 @@ html[data-theme="dark"] .theme-icon-moon { display: none; }
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 18px 12px;
+  padding: 12px 10px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
 }
 .mock-menu-empty strong {
   font-size: 0.68rem;
