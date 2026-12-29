@@ -49,6 +49,8 @@ html {
   scroll-behavior: smooth;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  overflow-x: hidden;
+  touch-action: pan-y;
 }
 html::-webkit-scrollbar,
 body::-webkit-scrollbar {
@@ -63,6 +65,7 @@ body {
   color: var(--text);
   line-height: 1.55;
   overflow-x: hidden;
+  touch-action: pan-y;
   scrollbar-width: none;
   -ms-overflow-style: none;
   transition: background-color 0.25s ease, color 0.25s ease;

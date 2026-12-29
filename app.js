@@ -1,6 +1,14 @@
 /* ===== CookIQ Static Website Interactions & Photorealistic 3D Chef Toque ===== */
 
 // 1. Theme Toggle (instant & persisted)
+document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+document.addEventListener(
+  "touchmove",
+  (e) => {
+    if (e.touches && e.touches.length > 1) e.preventDefault();
+  },
+  { passive: false }
+);
 const htmlEl = document.documentElement;
 const themeToggle = document.getElementById("themeToggle");
 const savedTheme = localStorage.getItem("cookiq_site_theme");
