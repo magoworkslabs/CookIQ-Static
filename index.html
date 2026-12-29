@@ -104,6 +104,14 @@
         <div class="hero-visual reveal">
           <div class="phone-stage" id="phoneStage">
             <div class="phone-3d" id="phone3d">
+              <!-- Seamless layered 3D metallic chassis (true rounded corners from every angle) -->
+              <div class="phone-layer" style="transform: translateZ(-7px)"></div>
+              <div class="phone-layer" style="transform: translateZ(-4.5px)"></div>
+              <div class="phone-layer" style="transform: translateZ(-2px)"></div>
+              <div class="phone-layer" style="transform: translateZ(0.5px)"></div>
+              <div class="phone-layer" style="transform: translateZ(3px)"></div>
+              <div class="phone-layer" style="transform: translateZ(5.5px)"></div>
+
               <!-- FRONT FACE: Exact CookIQ App UI -->
               <div class="phone-face phone-front">
                 <div class="phone-notch"></div>
@@ -115,18 +123,25 @@
                       <div class="mock-tag">COOK SMART · FRESH</div>
                     </div>
                     <div class="mock-icons">
-                      <span class="mock-circle-icon">♡</span>
-                      <span class="mock-circle-icon has-dot">
-                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                      <span class="mock-circle-icon">
+                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                       </span>
-                      <span class="mock-avatar">P</span>
+                      <span class="mock-circle-icon has-dot">
+                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                      </span>
+                      <span class="mock-avatar">A</span>
                     </div>
                   </div>
 
                   <!-- Location / Greeting Line -->
                   <div class="mock-greeting">
-                    <span class="mock-loc-label">📍 Market rates for</span>
-                    <div class="mock-loc-name">Hi Prasath · Your Home Kitchen ⌄</div>
+                    <span class="mock-loc-label">
+                      <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                      Market rates for
+                    </span>
+                    <div class="mock-loc-name">Hi Aarav · Your Home Kitchen
+                      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
                   </div>
 
                   <!-- Carousel Card -->
@@ -154,19 +169,19 @@
                   <!-- Square Category Cards -->
                   <div class="mock-cats">
                     <div class="mock-cat active">
-                      <span class="mock-cat-ico">★</span>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
                       <small>Meals</small>
                     </div>
                     <div class="mock-cat">
-                      <span class="mock-cat-ico">☀</span>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
                       <small>Breakfast</small>
                     </div>
                     <div class="mock-cat">
-                      <span class="mock-cat-ico">▤</span>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M9 6h1M9 14h1"/></svg>
                       <small>Pantry</small>
                     </div>
                     <div class="mock-cat">
-                      <span class="mock-cat-ico">◐</span>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
                       <small>Veggies</small>
                     </div>
                   </div>
@@ -180,27 +195,37 @@
                   <div class="mock-menu-empty">
                     <strong>No dishes planned for today</strong>
                     <small>Add breakfast, lunch or dinner in Calendar.</small>
-                    <div class="mock-plan-btn">📅 Tap to Plan</div>
+                    <div class="mock-plan-btn">
+                      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                      Tap to Plan
+                    </div>
                   </div>
 
                   <!-- Exact 5-Tab Bottom Navigation -->
                   <div class="mock-nav">
-                    <span class="active">⌂<small>Home</small></span>
-                    <span>☰<small>Recipes</small></span>
-                    <span class="pantry-tab">▤<i>1</i><small>Pantry</small></span>
-                    <span>↗<small>Rates</small></span>
-                    <span>▦<small>Calendar</small></span>
+                    <span class="active">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                      <small>Home</small>
+                    </span>
+                    <span>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                      <small>Recipes</small>
+                    </span>
+                    <span class="pantry-tab">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 11-1 9M19 11l-4-7M2 11h20M3.5 11l1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4M4.5 15.5h15M5 11l4-7M9 11l1 9"/></svg>
+                      <i>1</i>
+                      <small>Pantry</small>
+                    </span>
+                    <span>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>
+                      <small>Rates</small>
+                    </span>
+                    <span>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+                      <small>Calendar</small>
+                    </span>
                   </div>
                 </div>
-              </div>
-
-              <!-- 3D Metallic Side Edges -->
-              <div class="phone-edge phone-edge-right">
-                <span class="hw-btn power"></span>
-              </div>
-              <div class="phone-edge phone-edge-left">
-                <span class="hw-btn vol-up"></span>
-                <span class="hw-btn vol-down"></span>
               </div>
 
               <!-- BACK FACE: Premium Titanium Back + Camera Island + CookIQ Crest -->

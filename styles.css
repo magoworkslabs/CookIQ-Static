@@ -485,13 +485,18 @@ html[data-theme="dark"] .theme-icon-moon { display: none; }
   margin-bottom: 9px;
 }
 .mock-loc-label {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   font-size: 0.54rem;
   font-weight: 700;
   color: var(--orange);
   line-height: 1.2;
 }
 .mock-loc-name {
+  display: flex;
+  align-items: center;
+  gap: 3px;
   font-size: 0.68rem;
   font-weight: 800;
   color: var(--text);
@@ -639,7 +644,9 @@ html[data-theme="dark"] .theme-icon-moon { display: none; }
   margin-bottom: 6px;
 }
 .mock-plan-btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 0.58rem;
   font-weight: 800;
   background: var(--orange);
@@ -664,10 +671,11 @@ html[data-theme="dark"] .theme-icon-moon { display: none; }
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 2px;
   font-size: 0.7rem;
   line-height: 1.05;
-  padding: 4px 2px;
-  border-radius: 11px;
+  padding: 5px 2px;
+  border-radius: 12px;
 }
 .mock-nav small {
   font-size: 0.42rem;
@@ -697,33 +705,15 @@ html[data-theme="dark"] .theme-icon-moon { display: none; }
   to { opacity: 1; }
 }
 
-/* 3D SIDE EDGES (real metallic thickness) */
-.phone-edge {
+/* Seamless 3D Rounded Metallic Chassis Layers (zero corner gaps!) */
+.phone-layer {
   position: absolute;
-  top: 42px;
-  bottom: 42px;
-  width: 18px;
-  background: linear-gradient(90deg, #2d2621, #191512, #2d2621);
+  inset: 0;
+  border-radius: 42px;
+  background: linear-gradient(135deg, #2d2621, #1b1714 50%, #342c26);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  pointer-events: none;
 }
-.phone-edge-right {
-  right: -9px;
-  transform: rotateY(90deg);
-}
-.phone-edge-left {
-  left: -9px;
-  transform: rotateY(-90deg);
-}
-.hw-btn {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 5px;
-  border-radius: 999px;
-  background: #3d342d;
-}
-.hw-btn.power { top: 108px; height: 56px; }
-.hw-btn.vol-up { top: 96px; height: 42px; }
-.hw-btn.vol-down { top: 150px; height: 42px; }
 
 /* BACK FACE */
 .phone-back {
