@@ -1,4 +1,4 @@
-/* ===== CookIQ Static Website Interactions & Textured 3D Chef Hat ===== */
+/* ===== CookIQ Static Website Interactions & Photorealistic 3D Chef Toque ===== */
 
 // 1. Theme Toggle (instant & persisted)
 const htmlEl = document.documentElement;
@@ -18,7 +18,7 @@ themeToggle?.addEventListener("click", () => {
   localStorage.setItem("cookiq_site_theme", next);
 });
 
-// 2. Interactive 3D Phone Tilt (mouse & touch — zero text highlight)
+// 2. Interactive 3D Phone Tilt (mouse & touch)
 const phoneStage = document.getElementById("phoneStage");
 const phoneFrame = document.getElementById("phoneFrame");
 if (phoneStage && phoneFrame) {
@@ -32,9 +32,7 @@ if (phoneStage && phoneFrame) {
     phoneFrame.style.transform = "rotateY(-6deg) rotateX(4deg)";
   };
   resetTilt();
-  phoneStage.addEventListener("mousemove", (e) => {
-    applyTilt(e.clientX, e.clientY);
-  });
+  phoneStage.addEventListener("mousemove", (e) => applyTilt(e.clientX, e.clientY));
   phoneStage.addEventListener("mouseleave", resetTilt);
   phoneStage.addEventListener(
     "touchmove",
@@ -76,106 +74,145 @@ const observer = new IntersectionObserver(
 );
 revealEls.forEach((el) => observer.observe(el));
 
-// 5. Realistic Textured 3D Chef Toque Hat (Three.js WebGL)
+// 5. High-Detail PBR 3D Chef Toque Hat (Three.js WebGL)
 (function init3DChefHat() {
   const canvas = document.getElementById("chefHatCanvas");
   if (!canvas || typeof THREE === "undefined") return;
 
-  // Build woven cotton fabric color + bump textures procedurally
-  function createFabricTextures() {
-    const size = 256;
-    const colorCanvas = document.createElement("canvas");
-    colorCanvas.width = size;
-    colorCanvas.height = size;
-    const cctx = colorCanvas.getContext("2d");
+  // High-resolution cotton twill PBR textures (albedo + bump + roughness)
+  function createCottonPBR() {
+    const size = 512;
+    const cCanvas = document.createElement("canvas");
+    const bCanvas = document.createElement("canvas");
+    const rCanvas = document.createElement("canvas");
+    cCanvas.width = bCanvas.width = rCanvas.width = size;
+    cCanvas.height = bCanvas.height = rCanvas.height = size;
 
-    const bumpCanvas = document.createElement("canvas");
-    bumpCanvas.width = size;
-    bumpCanvas.height = size;
-    const bctx = bumpCanvas.getContext("2d");
+    const cctx = cCanvas.getContext("2d");
+    const bctx = bCanvas.getContext("2d");
+    const rctx = rCanvas.getContext("2d");
 
-    cctx.fillStyle = "#fcf6ee";
+    cctx.fillStyle = "#faf4ec";
     cctx.fillRect(0, 0, size, size);
     bctx.fillStyle = "#808080";
     bctx.fillRect(0, 0, size, size);
+    rctx.fillStyle = "#d8d8d8";
+    rctx.fillRect(0, 0, size, size);
 
-    // Subtle cotton cross-weave
-    for (let y = 0; y < size; y += 4) {
-      for (let x = 0; x < size; x += 4) {
-        const checker = ((x + y) / 4) % 2 === 0;
-        const n = (Math.sin(x * 0.7) * Math.cos(y * 0.7)) * 6;
-        const shade = Math.round((checker ? 248 : 238) + n);
-        cctx.fillStyle = `rgb(${shade}, ${shade - 4}, ${shade - 10})`;
-        cctx.fillRect(x, y, 4, 4);
+    // Fine diagonal cotton twill weave
+    for (let y = 0; y < size; y += 2) {
+      for (let x = 0; x < size; x += 2) {
+        const twill = ((x + y) % 8 < 4) ? 1 : -1;
+        const warp = Math.sin(x * 0.9) * Math.cos(y * 0.85);
+        const micro = Math.sin(x * 2.1 + y * 1.7) * 3;
+        const cDelta = Math.round(twill * 4.5 + warp * 3 + micro);
+        const cr = Math.min(255, Math.max(225, 248 + cDelta));
+        const cg = Math.min(255, Math.max(218, 242 + cDelta));
+        const cb = Math.min(255, Math.max(206, 232 + cDelta));
+        cctx.fillStyle = `rgb(${cr},${cg},${cb})`;
+        cctx.fillRect(x, y, 2, 2);
 
-        const bShade = Math.round((checker ? 148 : 112) + n);
-        bctx.fillStyle = `rgb(${bShade}, ${bShade}, ${bShade})`;
-        bctx.fillRect(x, y, 4, 4);
+        const bv = Math.min(255, Math.max(0, Math.round(128 + twill * 34 + warp * 22)));
+        bctx.fillStyle = `rgb(${bv},${bv},${bv})`;
+        bctx.fillRect(x, y, 2, 2);
+
+        const rv = Math.min(255, Math.max(170, Math.round(215 - twill * 18)));
+        rctx.fillStyle = `rgb(${rv},${rv},${rv})`;
+        rctx.fillRect(x, y, 2, 2);
       }
     }
 
-    const colorTex = new THREE.CanvasTexture(colorCanvas);
-    colorTex.wrapS = THREE.RepeatWrapping;
-    colorTex.wrapT = THREE.RepeatWrapping;
-    colorTex.repeat.set(4, 3);
-
-    const bumpTex = new THREE.CanvasTexture(bumpCanvas);
-    bumpTex.wrapS = THREE.RepeatWrapping;
-    bumpTex.wrapT = THREE.RepeatWrapping;
-    bumpTex.repeat.set(4, 3);
-
-    return { colorTex, bumpTex };
+    const wrap = (cv) => {
+      const tex = new THREE.CanvasTexture(cv);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(5, 3);
+      return tex;
+    };
+    return { map: wrap(cCanvas), bumpMap: wrap(bCanvas), roughnessMap: wrap(rCanvas) };
   }
 
-  function createBandTexture() {
-    const w = 512;
-    const h = 128;
+  // Embroidered forest-green twill chef headband with CookIQ crest
+  function createBandTextures() {
+    const w = 1024;
+    const h = 256;
     const cv = document.createElement("canvas");
     cv.width = w;
     cv.height = h;
     const ctx = cv.getContext("2d");
 
-    // Forest green cotton band
-    ctx.fillStyle = "#26422c";
+    // Rich dark forest-green twill base
+    ctx.fillStyle = "#213c27";
     ctx.fillRect(0, 0, w, h);
 
-    // Fine stitched weave lines
-    ctx.strokeStyle = "rgba(255,255,255,0.08)";
+    // Subtle diagonal twill weave
+    ctx.strokeStyle = "rgba(255,255,255,0.045)";
     ctx.lineWidth = 2;
-    for (let x = 0; x < w; x += 6) {
+    for (let i = -h; i < w + h; i += 6) {
       ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, h);
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i + h, h);
       ctx.stroke();
     }
 
-    // Subtle double gold stitching top & bottom
-    ctx.setLineDash([8, 6]);
+    // Subtle woven shadow gradient top & bottom
+    const vg = ctx.createLinearGradient(0, 0, 0, h);
+    vg.addColorStop(0, "rgba(0,0,0,0.28)");
+    vg.addColorStop(0.18, "rgba(0,0,0,0)");
+    vg.addColorStop(0.82, "rgba(0,0,0,0)");
+    vg.addColorStop(1, "rgba(0,0,0,0.32)");
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Spicy orange accent ribbon strip near bottom edge
+    ctx.fillStyle = "#ea7025";
+    ctx.fillRect(0, h - 42, w, 14);
+
+    // Double gold topstitching
+    ctx.setLineDash([12, 8]);
     ctx.strokeStyle = "#f2c14e";
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 3.5;
     ctx.beginPath();
-    ctx.moveTo(0, 16);
-    ctx.lineTo(w, 16);
+    ctx.moveTo(0, 26);
+    ctx.lineTo(w, 26);
     ctx.stroke();
     ctx.beginPath();
-    ctx.moveTo(0, h - 16);
-    ctx.lineTo(w, h - 16);
+    ctx.moveTo(0, h - 54);
+    ctx.lineTo(w, h - 54);
     ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Embroidered "COOKIQ" crest centered on front face (u ≈ 0.25)
+    const cx = w * 0.25;
+    const cy = h * 0.44;
+    ctx.font = "900 54px 'Plus Jakarta Sans', system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    // Subtle dark thread drop shadow
+    ctx.fillStyle = "rgba(0,0,0,0.38)";
+    ctx.fillText("COOK", cx - 44, cy + 2);
+    ctx.fillText("IQ", cx + 78, cy + 2);
+    // Satin-stitched text
+    ctx.fillStyle = "#fff8ee";
+    ctx.fillText("COOK", cx - 46, cy);
+    ctx.fillStyle = "#ffa563";
+    ctx.fillText("IQ", cx + 76, cy);
 
     const tex = new THREE.CanvasTexture(cv);
     tex.wrapS = THREE.RepeatWrapping;
     tex.wrapT = THREE.ClampToEdgeWrapping;
+    tex.anisotropy = 4;
     return tex;
   }
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(
-    38,
+    36,
     canvas.clientWidth / Math.max(1, canvas.clientHeight),
     0.1,
     100
   );
-  camera.position.set(0, 0.2, 6.7);
+  camera.position.set(0, 0.35, 6.85);
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
@@ -185,124 +222,170 @@ revealEls.forEach((el) => observer.observe(el));
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 1.06;
 
-  // 3-Point Soft Studio Lighting
-  scene.add(new THREE.HemisphereLight(0xfff7ed, 0x5c2408, 0.95));
+  // Soft photographic 3-point studio lighting
+  scene.add(new THREE.HemisphereLight(0xfffaf2, 0x4b2a14, 0.9));
 
   const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
-  keyLight.position.set(4.5, 6.5, 5.0);
+  keyLight.position.set(4.5, 7.0, 5.5);
   scene.add(keyLight);
 
-  const fillLight = new THREE.DirectionalLight(0xffd7b0, 0.65);
-  fillLight.position.set(-5.0, 2.0, 3.0);
+  const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.55);
+  fillLight.position.set(-5.0, 2.5, 3.5);
   scene.add(fillLight);
 
-  const rimLight = new THREE.PointLight(0xffedd5, 1.35, 18);
-  rimLight.position.set(0, 3.5, -5.0);
+  const rimLight = new THREE.DirectionalLight(0xffd7ad, 1.1);
+  rimLight.position.set(-1.5, 4.0, -5.5);
   scene.add(rimLight);
 
-  const { colorTex, bumpTex } = createFabricTextures();
-  const bandTex = createBandTexture();
+  const pbr = createCottonPBR();
+  const bandTex = createBandTextures();
 
+  // Vertex-colored pleated fabric material for true ambient occlusion in folds
   const fabricMat = new THREE.MeshStandardMaterial({
-    map: colorTex,
-    bumpMap: bumpTex,
-    bumpScale: 0.032,
-    roughness: 0.78,
-    metalness: 0.02,
+    map: pbr.map,
+    bumpMap: pbr.bumpMap,
+    bumpScale: 0.045,
+    roughnessMap: pbr.roughnessMap,
+    roughness: 0.88,
+    metalness: 0.0,
+    vertexColors: true,
     side: THREE.DoubleSide,
+  });
+
+  const rimFabricMat = new THREE.MeshStandardMaterial({
+    map: pbr.map,
+    bumpMap: pbr.bumpMap,
+    bumpScale: 0.03,
+    roughness: 0.82,
+    metalness: 0.0,
   });
 
   const bandMat = new THREE.MeshStandardMaterial({
     map: bandTex,
-    bumpMap: bumpTex,
+    bumpMap: pbr.bumpMap,
     bumpScale: 0.025,
-    roughness: 0.65,
-    metalness: 0.05,
+    roughness: 0.72,
+    metalness: 0.04,
   });
 
-  const trimMat = new THREE.MeshStandardMaterial({
-    color: 0xf4c95d,
-    roughness: 0.35,
-    metalness: 0.35,
+  const pipingMat = new THREE.MeshStandardMaterial({
+    color: 0xf4c14e,
+    roughness: 0.4,
+    metalness: 0.3,
   });
 
   const hatGroup = new THREE.Group();
 
-  // 1. Fitted Chef Hat Headband (slightly tapered cotton cuff)
-  const cuffGeo = new THREE.CylinderGeometry(1.04, 0.98, 0.68, 72, 1, true);
+  // 1. Tailored Chef Headband (crisp slight taper, rotated so COOKIQ faces viewer)
+  const cuffGeo = new THREE.CylinderGeometry(1.03, 0.96, 0.76, 96, 1, true);
   const cuffMesh = new THREE.Mesh(cuffGeo, bandMat);
-  cuffMesh.position.y = -0.88;
+  cuffMesh.position.y = -0.92;
+  cuffMesh.rotation.y = Math.PI * 0.02;
   hatGroup.add(cuffMesh);
 
-  // Inner soft white cuff wall
+  // Inner cotton sweatband lining (realistic depth when viewed from underneath)
   const innerCuff = new THREE.Mesh(
-    new THREE.CylinderGeometry(1.02, 0.96, 0.67, 64, 1, true),
+    new THREE.CylinderGeometry(1.0, 0.94, 0.74, 72, 1, true),
     new THREE.MeshStandardMaterial({
-      color: 0xede2d4,
-      roughness: 0.9,
+      color: 0xe6d9c9,
+      roughness: 0.95,
       side: THREE.BackSide,
     })
   );
-  innerCuff.position.y = -0.88;
+  innerCuff.position.y = -0.92;
   hatGroup.add(innerCuff);
 
-  // Bottom rolled rim + subtle gold piping
+  // Subtle rounded inner dark ring for realistic hollow interior shadow
+  const innerShade = new THREE.Mesh(
+    new THREE.CircleGeometry(0.95, 64),
+    new THREE.MeshBasicMaterial({ color: 0x2c2017, transparent: true, opacity: 0.55 })
+  );
+  innerShade.rotation.x = Math.PI / 2;
+  innerShade.position.y = -0.62;
+  hatGroup.add(innerShade);
+
+  // Crisp stitched bottom rolled cotton rim + upper gold cord piping
   const bottomRim = new THREE.Mesh(
-    new THREE.TorusGeometry(0.98, 0.048, 20, 72),
-    fabricMat
+    new THREE.TorusGeometry(0.96, 0.045, 24, 96),
+    rimFabricMat
   );
   bottomRim.rotation.x = Math.PI / 2;
-  bottomRim.position.y = -1.21;
+  bottomRim.position.y = -1.3;
   hatGroup.add(bottomRim);
 
   const upperPiping = new THREE.Mesh(
-    new THREE.TorusGeometry(1.045, 0.022, 16, 72),
-    trimMat
+    new THREE.TorusGeometry(1.035, 0.024, 18, 96),
+    pipingMat
   );
   upperPiping.rotation.x = Math.PI / 2;
   upperPiping.position.y = -0.54;
   hatGroup.add(upperPiping);
 
-  // 2. Crisp Tall Pleated Toque Crown (22 real vertical fabric folds!)
-  const radialSegs = 132;
-  const heightSegs = 40;
+  // 2. Authentic Gathered & Tall Pleated Chef Toque Crown (with AO vertex shading!)
+  const radialSegs = 160;
+  const heightSegs = 56;
   const crownGeo = new THREE.BufferGeometry();
   const positions = [];
+  const colors = [];
   const uvs = [];
   const indices = [];
-  const folds = 22;
+  const primaryFolds = 20;
 
   for (let iy = 0; iy <= heightSegs; iy++) {
-    const v = iy / heightSegs; // 0 = base cuff, 1 = top center
-    // Classic chef toque silhouette curve
+    const v = iy / heightSegs; // 0 = cuff seam, 1 = top center gather
+
+    // Tall, softly rounded traditional French chef toque silhouette
     let baseRadius;
     let y;
-    if (v < 0.72) {
-      const t = v / 0.72;
-      baseRadius = 1.03 + 0.56 * Math.sin(t * Math.PI * 0.76);
-      y = -0.54 + t * 1.48;
+    if (v < 0.62) {
+      const t = v / 0.62;
+      // Graceful outward flare right from the headband seam
+      baseRadius = 1.02 + 0.54 * Math.sin(t * Math.PI * 0.55);
+      y = -0.54 + t * 1.38;
     } else {
-      const t = (v - 0.72) / 0.28;
-      baseRadius = 1.41 * Math.cos(t * Math.PI * 0.5);
-      y = 0.94 + Math.sin(t * Math.PI * 0.5) * 0.42;
+      const t = (v - 0.62) / 0.38;
+      // Soft pillowy dome instead of a flat pancake top!
+      baseRadius = 1.545 * Math.cos(t * Math.PI * 0.5);
+      y = 0.84 + 0.72 * Math.sin(t * Math.PI * 0.5);
     }
 
-    // Pleat amplitude fades smoothly at the very bottom & very top
-    const pleatEnv = Math.sin(Math.min(1, v / 0.85) * Math.PI) * (1 - Math.pow(v, 5));
+    // Folds stay crisp from the cuff up and gracefully gather toward the top center
+    const pleatEnv =
+      Math.pow(Math.sin(Math.min(1, v / 0.96) * Math.PI), 0.7) * (1 - 0.35 * v);
 
     for (let ix = 0; ix <= radialSegs; ix++) {
       const u = ix / radialSegs;
       const theta = u * Math.PI * 2;
-      const foldWave = Math.sin(theta * folds);
-      // Slight soft organic ripple so it feels like real cloth, not CAD metal
-      const organic = 0.025 * Math.sin(theta * 3 + v * 2.2);
-      const r = Math.max(0, baseRadius + (foldWave * 0.085 + organic) * pleatEnv);
-      const py = y + Math.cos(theta * folds) * 0.028 * pleatEnv * Math.pow(v, 0.8);
+
+      // Primary sharp linen pleats + secondary hand-gathered creases
+      const p1 = Math.sin(theta * primaryFolds + 0.14 * Math.sin(v * 3.5));
+      const p2 = Math.sin(theta * (primaryFolds * 2) + 0.8) * 0.22;
+      const softAsym =
+        0.04 * Math.sin(theta * 3 + 0.7) +
+        0.028 * Math.cos(theta * 5 - v * 2.1);
+
+      // Slight fabric slump/character so it looks genuinely cloth-formed
+      const slump = Math.sin(v * Math.PI) * 0.045 * Math.cos(theta - 0.6);
+
+      const radialDisp = (p1 * 0.092 + p2 * 0.045 + softAsym) * pleatEnv;
+      const r = Math.max(0, baseRadius + radialDisp);
+      const py =
+        y +
+        (Math.cos(theta * primaryFolds) * 0.03 + softAsym * 0.5) *
+          pleatEnv *
+          Math.pow(v, 0.7) +
+        slump;
 
       positions.push(Math.cos(theta) * r, py, Math.sin(theta) * r);
       uvs.push(u, v);
+
+      // Soft photographic ambient occlusion inside deep pleat valleys + cuff seam
+      const foldAO = 0.86 + 0.14 * p1;
+      const seamAO = 0.8 + 0.2 * Math.min(1, v / 0.16);
+      const shade = Math.min(1, foldAO * seamAO);
+      colors.push(shade, shade * 0.985, shade * 0.965);
     }
   }
 
@@ -317,10 +400,8 @@ revealEls.forEach((el) => observer.observe(el));
     }
   }
 
-  crownGeo.setAttribute(
-    "position",
-    new THREE.Float32BufferAttribute(positions, 3)
-  );
+  crownGeo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  crownGeo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
   crownGeo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
   crownGeo.setIndex(indices);
   crownGeo.computeVertexNormals();
@@ -328,38 +409,48 @@ revealEls.forEach((el) => observer.observe(el));
   const crownMesh = new THREE.Mesh(crownGeo, fabricMat);
   hatGroup.add(crownMesh);
 
-  // Soft floor contact shadow disc directly beneath the hat
-  const shadowGeo = new THREE.CircleGeometry(1.35, 48);
-  const shadowCanvas = document.createElement("canvas");
-  shadowCanvas.width = 128;
-  shadowCanvas.height = 128;
-  const sctx = shadowCanvas.getContext("2d");
-  const grad = sctx.createRadialGradient(64, 64, 8, 64, 64, 62);
-  grad.addColorStop(0, "rgba(75, 22, 0, 0.42)");
-  grad.addColorStop(1, "rgba(75, 22, 0, 0.0)");
+  // Subtle covered fabric button at top center gather
+  const topButton = new THREE.Mesh(
+    new THREE.SphereGeometry(0.11, 24, 16),
+    rimFabricMat
+  );
+  topButton.scale.set(1, 0.45, 1);
+  topButton.position.y = 1.56;
+  hatGroup.add(topButton);
+
+  // Soft contact shadow disc directly below the floating hat
+  const sCanvas = document.createElement("canvas");
+  sCanvas.width = 128;
+  sCanvas.height = 128;
+  const sctx = sCanvas.getContext("2d");
+  const grad = sctx.createRadialGradient(64, 64, 6, 64, 64, 62);
+  grad.addColorStop(0, "rgba(75, 28, 6, 0.34)");
+  grad.addColorStop(1, "rgba(75, 28, 6, 0.0)");
   sctx.fillStyle = grad;
   sctx.fillRect(0, 0, 128, 128);
-  const shadowMat = new THREE.MeshBasicMaterial({
-    map: new THREE.CanvasTexture(shadowCanvas),
-    transparent: true,
-    depthWrite: false,
-  });
-  const shadowDisc = new THREE.Mesh(shadowGeo, shadowMat);
+  const shadowDisc = new THREE.Mesh(
+    new THREE.CircleGeometry(1.4, 48),
+    new THREE.MeshBasicMaterial({
+      map: new THREE.CanvasTexture(sCanvas),
+      transparent: true,
+      depthWrite: false,
+    })
+  );
   shadowDisc.rotation.x = -Math.PI / 2;
-  shadowDisc.position.y = -1.62;
+  shadowDisc.position.y = -1.7;
   scene.add(shadowDisc);
 
-  // Subtle signature CookIQ tilt
-  hatGroup.rotation.z = 0.14;
+  // Signature slight CookIQ angle facing the viewer
+  hatGroup.rotation.z = 0.12;
   scene.add(hatGroup);
 
-  // Pointer drag rotation with smooth inertia
+  // Pointer drag rotation with silky inertia
   let isDragging = false;
   let lastX = 0;
   let lastY = 0;
-  let velY = 0.006;
-  let targetRotY = 0.35;
-  let targetRotX = 0.14;
+  let velY = 0.0045;
+  let targetRotY = -0.1;
+  let targetRotX = 0.18;
 
   const startDrag = (x, y) => {
     isDragging = true;
@@ -373,7 +464,7 @@ revealEls.forEach((el) => observer.observe(el));
     const dy = y - lastY;
     targetRotY += dx * 0.011;
     velY = dx * 0.008;
-    targetRotX = Math.max(-0.5, Math.min(0.55, targetRotX + dy * 0.008));
+    targetRotX = Math.max(-0.45, Math.min(0.55, targetRotX + dy * 0.008));
     lastX = x;
     lastY = y;
   };
@@ -419,11 +510,11 @@ revealEls.forEach((el) => observer.observe(el));
     const t = clock.getElapsedTime();
     if (!isDragging) {
       targetRotY += velY;
-      velY = velY * 0.96 + 0.005 * 0.04;
+      velY = velY * 0.96 + 0.004 * 0.04;
     }
     hatGroup.rotation.y += (targetRotY - hatGroup.rotation.y) * 0.1;
     hatGroup.rotation.x += (targetRotX - hatGroup.rotation.x) * 0.1;
-    hatGroup.position.y = 0.08 + Math.sin(t * 1.45) * 0.12;
+    hatGroup.position.y = 0.06 + Math.sin(t * 1.45) * 0.12;
     shadowDisc.scale.setScalar(1 - Math.sin(t * 1.45) * 0.08);
     renderer.render(scene, camera);
   }
