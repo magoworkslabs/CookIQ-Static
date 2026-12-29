@@ -381,7 +381,7 @@ html[data-theme="dark"] .theme-icon-moon { display: none; }
 .phone-3d {
   position: relative;
   width: 276px;
-  height: 508px;
+  height: 522px;
   transform-style: preserve-3d;
   will-change: transform;
 }
@@ -627,7 +627,8 @@ html[data-theme="dark"] .theme-icon-moon { display: none; }
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 12px 10px;
+  padding: 11px 10px;
+  margin-bottom: 10px;
   text-align: center;
   display: flex;
   flex-direction: column;
